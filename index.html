@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensagem Especial</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.emoji{
+    position:absolute;
+    font-size:50px;
+    animation: cair 4s linear forwards;
+}
+
+@keyframes cair{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(120vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Tenho uma mensagem para você 😇</h1>
+<button onclick="trollar()">Abrir</button>
+
+<script>
+function trollar(){
+
+    if(navigator.vibrate){
+        navigator.vibrate([200,100,200,100,200]);
+    }
+
+    document.body.innerHTML =
+    "<h1 style='font-size:70px'>🖕😂🖕</h1>";
+
+    for(let i=0;i<100;i++){
+        let e = document.createElement("div");
+        e.className = "emoji";
+        e.innerHTML = "🖕";
+
+        e.style.left = Math.random()*100 + "vw";
+        e.style.animationDuration =
+            (Math.random()*3+2) + "s";
+
+        document.body.appendChild(e);
+    }
+}
+</script>
+
+</body>
+</html>
